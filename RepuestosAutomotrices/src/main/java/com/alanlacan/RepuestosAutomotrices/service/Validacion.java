@@ -4,6 +4,7 @@ import com.alanlacan.RepuestosAutomotrices.model.Cliente;
 import com.alanlacan.RepuestosAutomotrices.model.Empleado;
 import com.alanlacan.RepuestosAutomotrices.repository.ClienteRepository;
 import com.alanlacan.RepuestosAutomotrices.repository.EmpleadoRepository;
+import com.alanlacan.RepuestosAutomotrices.repository.FacturaRepository;
 import com.alanlacan.RepuestosAutomotrices.repository.RepuestoRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -14,15 +15,17 @@ import java.util.List;
 @Component
 public class Validacion {
 
-    private static ClienteRepository clienteRepository;
+    static ClienteRepository clienteRepository;
     private static EmpleadoRepository empleadoRepository;
     private static RepuestoRepository repuestoRepository;
+    private static FacturaRepository facturaRepository;
     @Autowired
-    public Validacion(ClienteRepository clienteRepository,EmpleadoRepository empleadoRepository,RepuestoRepository repuestoRepository ) {
+    public Validacion(ClienteRepository clienteRepository,EmpleadoRepository empleadoRepository,RepuestoRepository repuestoRepository, FacturaRepository facturaRepository) {
 
         Validacion.clienteRepository = clienteRepository;
         Validacion.empleadoRepository = empleadoRepository;
         Validacion.repuestoRepository=repuestoRepository;
+        Validacion.facturaRepository=facturaRepository;
     }
 
     public String validarCliente(Cliente cliente) {
@@ -97,6 +100,16 @@ public class Validacion {
             return "El Repuesto con Codigo Repuesto " + codigoRepuesto + " ha sido eliminado correctamente";
         } else {
             return "No se encontró un Repuesto con Codigo Repuesto " + codigoRepuesto;
+        }
+
+    }
+
+    public String deleteFactura(Integer codigoFactura){
+        if (facturaRepository.existsById(codigoFactura)) {
+            facturaRepository.deleteById(codigoFactura);
+            return "La Factura con Codigo Factura " + codigoFactura + " ha sido eliminada correctamente";
+        } else {
+            return "No se encontró una Factura con Codigo Factura " + codigoFactura;
         }
 
     }

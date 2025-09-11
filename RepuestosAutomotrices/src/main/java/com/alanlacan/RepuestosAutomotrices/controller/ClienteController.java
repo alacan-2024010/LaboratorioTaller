@@ -19,19 +19,19 @@ public class ClienteController {
     }
 
     @GetMapping
-    public List<Cliente> getAllUsers(){
+    public List<Cliente> getAllClientes(){
 
         return clienteService.getAllClientes();
     }
 
     @GetMapping("/{codigoCliente}")
-    public Cliente getUserById(@PathVariable Integer codigoCliente){
+    public Cliente getClienteById(@PathVariable Integer codigoCliente){
 
         return clienteService.getClienteById(codigoCliente);
     }
 
     @PostMapping
-    public ResponseEntity<Object> createUser(@RequestBody Cliente cliente ){
+    public ResponseEntity<Object> createCliente(@RequestBody Cliente cliente ){
         try {
             Cliente createdCliente = clienteService.saveCliente(cliente);
             return new ResponseEntity<>(createdCliente, HttpStatus.CREATED);
