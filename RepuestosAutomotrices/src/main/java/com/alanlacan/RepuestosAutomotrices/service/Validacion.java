@@ -1,7 +1,9 @@
 package com.alanlacan.RepuestosAutomotrices.service;
 
 import com.alanlacan.RepuestosAutomotrices.model.Cliente;
+import com.alanlacan.RepuestosAutomotrices.model.Empleado;
 import com.alanlacan.RepuestosAutomotrices.repository.ClienteRepository;
+import com.alanlacan.RepuestosAutomotrices.repository.EmpleadoRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -12,11 +14,12 @@ import java.util.List;
 public class Validacion {
 
     private static ClienteRepository clienteRepository;
-
+    private static EmpleadoRepository empleadoRepository;
     @Autowired
-    public Validacion(ClienteRepository clienteRepository) {
+    public Validacion(ClienteRepository clienteRepository,EmpleadoRepository empleadoRepository ) {
 
         Validacion.clienteRepository = clienteRepository;
+        Validacion.empleadoRepository = empleadoRepository;
     }
 
     public String validarCliente(Cliente cliente) {
@@ -50,6 +53,37 @@ public class Validacion {
                 return "El Cliente con Codigo Cliente " + codigoCliente + " ha sido eliminado correctamente";
         } else {
             return "No se encontró un Cliente con Codigo Cliente " + codigoCliente;
+        }
+
+    }
+
+    public String validarEmpleado(Empleado empleado) {
+        List<String> correosEmpleados = new ArrayList<>();
+        correosEmpleados.add("ventarespuestos.gt");
+        if (empleadoRepository.existsByCorreo(empleado.getCorreo())) {
+            return "El correo electrónico " + empleado.getCorreo() + " ya existe en la base de datos";
+        }
+
+        //Validar los dominios de los correos
+        String email = empleado.getCorreo();
+        String dominio = email.substring(email.indexOf("@") + 1);
+        if (!correosEmpleados.contains(dominio.toLowerCase())) {
+            return "El dominio del correo electrónico no está permitido. Solo se aceptan: " + correosEmpleados;
+        }
+
+        if (empleado.getTelefono().length() > 8) {
+            return "El número de teléfono no puede tener más de 8 caracteres";
+        }
+        return null;
+
+    }
+
+    public String deleteEmpleado(Integer codigoEmpleado){
+        if (empleadoRepository.existsById(codigoEmpleado)) {
+            empleadoRepository.deleteById(codigoEmpleado);
+            return "El Empleado con Codigo Empleado " + codigoEmpleado + " ha sido eliminado correctamente";
+        } else {
+            return "No se encontró un Empleado con Codigo Empleado " + codigoEmpleado;
         }
 
     }

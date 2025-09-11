@@ -33,8 +33,8 @@ public class ClienteController {
     @PostMapping
     public ResponseEntity<Object> createUser(@RequestBody Cliente cliente ){
         try {
-            Cliente createdUser = clienteService.saveCliente(cliente);
-            return new ResponseEntity<>(createdUser, HttpStatus.CREATED);
+            Cliente createdCliente = clienteService.saveCliente(cliente);
+            return new ResponseEntity<>(createdCliente, HttpStatus.CREATED);
         } catch (DataIntegrityViolationException e) {
             return new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST);
         }
@@ -43,15 +43,15 @@ public class ClienteController {
     @PutMapping("/{codigoCliente}")
     public ResponseEntity<?> updateCliente(@PathVariable Integer codigoCliente, @RequestBody Cliente cliente){
         try{
-            Cliente updateUser= clienteService.updateCliente(codigoCliente, cliente);
-            return new ResponseEntity<>(updateUser, HttpStatus.OK);
+            Cliente updateCliente= clienteService.updateCliente(codigoCliente, cliente);
+            return new ResponseEntity<>(updateCliente, HttpStatus.OK);
         }catch (DataIntegrityViolationException e) {
             return new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST);
         }
     }
 
     @DeleteMapping("/{codigoCliente}")
-    public ResponseEntity<String> deleteUser(@PathVariable Integer codigoCliente) {
+    public ResponseEntity<String> deleteCliente(@PathVariable Integer codigoCliente) {
         if (clienteService.getClienteById(codigoCliente) != null) {
             clienteService.deleteCliente(codigoCliente);
             return new ResponseEntity<>("El Cliente  con Codigo Cliente " + codigoCliente + " ha sido eliminado correctamente", HttpStatus.OK);
