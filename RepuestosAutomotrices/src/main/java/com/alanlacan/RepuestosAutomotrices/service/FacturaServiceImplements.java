@@ -49,8 +49,8 @@ public class FacturaServiceImplements implements FacturaService {
     public Factura updateFactura(Integer codigoFactura, Factura factura) {
         Factura actualizar = facturaRepository.findById(codigoFactura).orElse(null);
         if (actualizar != null){
-            actualizar.setFecha(actualizar.getFecha());
-            actualizar.setTotal(actualizar.getTotal());
+            actualizar.setFecha(factura.getFecha());
+            actualizar.setTotal(factura.getTotal());
             Cliente cliente = clienteRepository.findById(factura.getCliente().getCodigoCliente())
                     .orElseThrow(() -> new RuntimeException("Cliente no encontrado"));
 
