@@ -24,7 +24,7 @@ create table repuestos(
 	codigo_repuesto int auto_increment,
     nombre varchar(30),
     marca varchar(30),
-    modeloVehiculo varchar(50),
+    modelo_vehiculo varchar(50),
     cantidad int,
     precio decimal(10,2),
 	primary key PK_codigo_repuesto(codigo_repuesto)
@@ -91,12 +91,12 @@ Delimiter $$
 	create procedure sp_AgregarRespuestos(
 		in nombre varchar(30),
 		in marca varchar(30),
-		in modeloVehiculo varchar(50),
+		in modelo_vehiculo varchar(50),
 		in cantidad int,
 		in precio decimal(10,2))
 	begin 
-		insert into repuestos(nombre,marca,modeloVehiculo,cantidad,precio)
-			values (nombre,marca,modeloVehiculo,cantidad,precio);
+		insert into repuestos(nombre,marca,modelo_vehiculo,cantidad,precio)
+			values (nombre,marca,modelo_vehiculo,cantidad,precio);
 	end $$
 Delimiter ;
 call sp_AgregarRespuestos('Filtro de aceite', 'Bosch', 'Toyota Corolla', 50, 15.99);
